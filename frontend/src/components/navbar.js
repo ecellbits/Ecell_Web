@@ -7,8 +7,9 @@ import lplogo from "../assets/ecell/lp_logo_new.png";
 const Navbar = ({ onToggleMenu, isOpen, isLaunchpad }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const isTeenTycoons = location.pathname === "/launchpad/teen_tycoons";
   const hasDarkHero = isLaunchpad || location.pathname === "/";
-  const overDarkHero = !isScrolled && hasDarkHero;
+  const overDarkHero = (!isScrolled && hasDarkHero) || isTeenTycoons;
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 32);
@@ -17,20 +18,30 @@ const Navbar = ({ onToggleMenu, isOpen, isLaunchpad }) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Transparent over the hero; full-width cream chrome once the page scrolls.
-  const chrome = isScrolled
-    ? "bg-brand-cream/95 border-b border-black/10 shadow-[0_8px_24px_-20px_rgba(15,23,84,0.6)] backdrop-blur-md"
-    : "bg-transparent border-transparent";
-  const linkTone = overDarkHero
-    ? "text-brand-cream/75 hover:text-brand-cream"
-    : "text-brand-navy/70 hover:text-brand-navy";
+  // Transparent over the hero; full-width cream chrome once the page scrolls
+  // (Teen Tycoons uses a clean dark dusk-floral palette matching the page).
+  const chrome = isTeenTycoons
+    ? isScrolled
+      ? "bg-[#120d26]/90 border-b border-[#f3959b]/25 shadow-[0_8px_24px_-18px_rgba(10,6,24,0.85)] backdrop-blur-md"
+      : "bg-transparent border-transparent"
+    : isScrolled
+      ? "bg-brand-cream/95 border-b border-black/10 shadow-[0_8px_24px_-20px_rgba(15,23,84,0.6)] backdrop-blur-md"
+      : "bg-transparent border-transparent";
+  const linkTone = isTeenTycoons
+    ? "text-white/85 hover:text-[#ffcf7b]"
+    : overDarkHero
+      ? "text-brand-cream/75 hover:text-brand-cream"
+      : "text-brand-navy/70 hover:text-brand-navy";
 
   return (
     <>
       {/* Keep the page content aligned below the fixed navigation (except full-viewport hero/canvas routes). */}
-      {location.pathname !== "/" && location.pathname !== "/gallery" && location.pathname !== "/launchpad/gallery" && (
-        <div aria-hidden="true" className={`h-[76px] ${hasDarkHero ? "bg-brand-navy" : ""}`} />
-      )}
+      {location.pathname !== "/" &&
+        location.pathname !== "/gallery" &&
+        location.pathname !== "/launchpad/gallery" &&
+        !isTeenTycoons && (
+          <div aria-hidden="true" className={`h-[76px] ${hasDarkHero ? "bg-brand-navy" : ""}`} />
+        )}
 
       <motion.nav
         initial={{ y: -72, opacity: 0 }}

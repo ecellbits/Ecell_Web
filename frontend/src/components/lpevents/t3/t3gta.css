@@ -1,0 +1,433 @@
+/* GTA-inspired scoped theme & typography for Teen Tycoons (T3) */
+
+@font-face {
+  font-family: "Pricedown";
+  src: url("../../../assets/fonts/pricedown.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.t3-gta-page {
+  --t3-bg: #000000;
+  --t3-surface: #0a0a0e;
+  --t3-border: rgba(255, 255, 255, 0.11);
+  --t3-text: #ffffff;
+  --t3-text-muted: rgba(255, 255, 255, 0.76);
+  --t3-gold: #eab308;
+  --t3-gold-bright: #facc15;
+  --t3-lime: #d4ff00;
+
+  /* Floral GTA 6 sunset palette (matched to tech team/gta_theme.jpg) */
+  --t3-floral-indigo: #4b4794;
+  --t3-floral-violet: #7f68ac;
+  --t3-floral-orchid: #c27aa4;
+  --t3-floral-coral: #f3959b;
+  --t3-floral-peach: #ffcf7b;
+
+  background-color: var(--t3-bg);
+  color: var(--t3-text);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Override global typography inside T3 only */
+.t3-gta-page .t3-display,
+.t3-splash-overlay .t3-display {
+  font-family: "Pricedown", "Syne", sans-serif !important;
+  letter-spacing: 0.015em;
+}
+
+.t3-gta-page .t3-body,
+.t3-splash-overlay .t3-body {
+  font-family: "Helvetica Now Display", "Manrope", "Inter", sans-serif;
+}
+
+/* =========================================================
+   1. T3 SPLASH GATE (replaces GTA "VI" intro)
+   ========================================================= */
+.t3-splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  opacity: 1;
+}
+
+.t3-splash-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Note: Do NOT set transform-box: fill-box here; GSAP uses explicit svgOrigin: "400 300" */
+.t3-mask-group {
+  will-change: transform, opacity;
+}
+
+/* =========================================================
+   2. HERO WITH gta_theme.jpg (aspect-preserving, zero stretch)
+   ========================================================= */
+.t3-hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #3d3d85 0%,
+    #7f68ac 34%,
+    #e58f9b 68%,
+    #ffcf7b 92%,
+    #000000 100%
+  );
+}
+
+.t3-hero-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* Matching floral base sky layer */
+.t3-sky-layer {
+  position: absolute;
+  inset: -7%;
+  width: 114%;
+  height: 114%;
+  max-width: none !important;
+  max-height: none !important;
+  background: linear-gradient(
+    180deg,
+    #36347a 0%,
+    #6a5ea6 30%,
+    #b678a7 56%,
+    #f3959b 78%,
+    #ffcf7b 100%
+  );
+  transform-origin: 50% 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* gta_theme2.png (1920x804 WebP) rendered tack-sharp, full-bleed edge-to-edge (overriding Tailwind/Bootstrap img max-width: 100%) */
+.t3-bg-layer {
+  position: absolute;
+  inset: -7%;
+  width: 114%;
+  height: 114%;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+  object-position: center bottom;
+  filter: saturate(1.08) contrast(1.03) brightness(0.94);
+  transform-origin: 50% 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Very light film texture */
+.t3-hero-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Subtle readability scrim + seamless black bottom entry into About section */
+.t3-hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 45%, rgba(18, 12, 34, 0.42) 0%, rgba(14, 10, 28, 0.14) 65%, rgba(10, 8, 22, 0.45) 100%),
+    linear-gradient(180deg, rgba(10, 8, 26, 0.56) 0%, rgba(10, 8, 26, 0.1) 24%, transparent 56%, rgba(0, 0, 0, 0.72) 86%, #000000 100%);
+  pointer-events: none;
+}
+
+.t3-hero-text-layer {
+  will-change: transform;
+}
+
+.t3-title-shadow {
+  text-shadow:
+    0 6px 0 rgba(0, 0, 0, 0.85),
+    0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.t3-title-stroke {
+  -webkit-text-stroke: 2px #000000;
+  paint-order: stroke fill;
+}
+
+/* Blend away pure black background from lp_teen_tycoons.png so logo floats cleanly */
+.t3-logo-screen {
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55));
+}
+
+/* GTA bold CTA button */
+.t3-cta-primary {
+  background-color: var(--t3-gold);
+  color: #000000;
+  border: 2px solid var(--t3-gold);
+  box-shadow: 0 10px 30px rgba(234, 179, 8, 0.34);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.t3-cta-primary:hover {
+  background: linear-gradient(135deg, #f3959b 0%, #ffcf7b 100%);
+  border-color: #ffcf7b;
+  color: #000000;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 38px rgba(243, 149, 155, 0.45);
+}
+
+.t3-cta-primary:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Bottom bar */
+.t3-btmbar {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+}
+
+/* Surface cards */
+.t3-card {
+  background: linear-gradient(180deg, rgba(18, 16, 26, 0.92) 0%, rgba(10, 9, 15, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.t3-card:hover {
+  border-color: rgba(243, 149, 155, 0.5);
+  box-shadow: 0 18px 46px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 207, 123, 0.12);
+}
+
+/* Floral glass cards used inside the sunset Timeline section */
+.t3-timeline-card {
+  background: rgba(14, 10, 28, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 207, 123, 0.25);
+  box-shadow: 0 16px 40px -18px rgba(10, 6, 24, 0.7);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.t3-timeline-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 207, 123, 0.7);
+  background: rgba(20, 13, 38, 0.82);
+}
+
+/* Corner accent bracket */
+.t3-frame-corner {
+  position: relative;
+}
+
+.t3-frame-corner::before,
+.t3-frame-corner::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 2;
+  transition: border-color 0.6s ease;
+}
+
+.t3-frame-corner::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--t3-gold);
+  border-left: 2px solid var(--t3-gold);
+}
+
+.t3-frame-corner::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--t3-floral-coral);
+  border-right: 2px solid var(--t3-floral-coral);
+}
+
+/* =========================================================
+   3. STAT COUNTERS: YELLOW -> FLORAL GTA 6 (PROGRESS-DRIVEN)
+   ========================================================= */
+.t3-stat-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.t3-stat-card.t3-frame-corner::before {
+  border-color: var(--t3-corner-tl, var(--t3-gold));
+  transition: none;
+}
+
+.t3-stat-card.t3-frame-corner::after {
+  border-color: var(--t3-corner-br, var(--t3-floral-coral));
+  transition: none;
+}
+
+.t3-stat-number-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  will-change: transform;
+}
+
+.t3-stat-layer-yellow,
+.t3-stat-layer-floral {
+  grid-area: 1 / 1;
+  will-change: opacity;
+}
+
+.t3-stat-layer-yellow {
+  color: #facc15;
+  text-shadow: 0 0 28px rgba(250, 204, 21, 0.32);
+}
+
+.t3-stat-layer-floral {
+  background: linear-gradient(
+    125deg,
+    #7870c9 0%,
+    #b87ec2 34%,
+    #f3959b 68%,
+    #ffcf7b 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(243, 149, 155, 0.38));
+}
+
+/* =========================================================
+   4. EVENT TIMELINE: BLACK -> FLORAL GTA 6 SCROLL TRANSITION
+   ========================================================= */
+.t3-timeline-section {
+  position: relative;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+.t3-timeline-floral-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 65% 45% at 15% 28%, rgba(92, 87, 168, 0.72) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 45% at 88% 42%, rgba(194, 122, 164, 0.65) 0%, transparent 70%),
+    radial-gradient(ellipse 75% 42% at 50% 82%, rgba(255, 207, 123, 0.65) 0%, transparent 75%),
+    linear-gradient(
+      180deg,
+      #000000 0%,
+      #2a255b 14%,
+      #5d58a5 34%,
+      #9d72aa 56%,
+      #f2939c 78%,
+      #ffcf7b 92%,
+      #140f24 100%
+    );
+  will-change: opacity, transform;
+}
+
+.t3-timeline-palm-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    radial-gradient(circle at 12% 76%, rgba(255, 207, 123, 0.25) 0%, transparent 38%),
+    radial-gradient(circle at 88% 24%, rgba(124, 114, 203, 0.35) 0%, transparent 42%);
+  will-change: opacity, transform;
+}
+
+/* Floral spine inside Timeline */
+.t3-timeline-spine {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 207, 123, 0.1) 0%,
+    #9b87d6 22%,
+    #f3959b 58%,
+    #ffcf7b 86%,
+    rgba(255, 207, 123, 0.1) 100%
+  );
+}
+
+/* Floral text accent helper */
+.t3-text-floral {
+  background: linear-gradient(120deg, #9b87d6 0%, #f3959b 55%, #ffcf7b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle dark floral wash behind compact POC / FAQ sections */
+.t3-dark-floral-surface {
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 0%, rgba(127, 104, 172, 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 12% 100%, rgba(243, 149, 155, 0.12) 0%, transparent 65%),
+    #0b0816;
+}
+
+/* Infinite marquee for event memories (always slides left like initial page) */
+@keyframes t3-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.t3-gta-page .t3-marquee-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation-name: t3-marquee-scroll !important;
+  animation-duration: 28s !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+  will-change: transform;
+}
+
+.t3-gta-page .t3-marquee-viewport:hover .t3-marquee-track {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 768px) {
+  .t3-title-stroke {
+    -webkit-text-stroke: 1.25px #000000;
+  }
+}
+
+/* Accessibility: keep parallax gentle when reduced motion is requested,
+   while preserving the requested T3 entry splash gate and sliding memories reel */
+@media (prefers-reduced-motion: reduce) {
+  .t3-hero-viewport,
+  .t3-sky-layer,
+  .t3-bg-layer,
+  .t3-hero-text-layer {
+    transform: none !important;
+    will-change: auto !important;
+  }
+}

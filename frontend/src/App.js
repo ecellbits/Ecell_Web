@@ -238,7 +238,7 @@ function MainContent() {
 
       <AnimatePresence mode="wait">
         <Suspense fallback={<ECellLoader />}>
-          <div className={`main-content ${location.pathname === "/" || location.pathname === "/launchpad" || location.pathname === "/gallery" || location.pathname === "/launchpad/gallery" ? "no-padding" : ""}`}>
+          <div className={`main-content ${location.pathname === "/" || location.pathname === "/launchpad" || location.pathname === "/gallery" || location.pathname === "/launchpad/gallery" || location.pathname === "/launchpad/teen_tycoons" ? "no-padding" : ""}`}>
             <Routes location={location} key={location.pathname}>
               {/* Normal Routes */}
               <Route path="/" element={<Home />} />

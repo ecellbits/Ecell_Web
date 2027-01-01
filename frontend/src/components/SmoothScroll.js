@@ -10,6 +10,16 @@ export const SmoothScroll = ({ children }) => {
     const [lenis, setLenis] = useState(null);
 
     useEffect(() => {
+        const prefersReducedMotion =
+            typeof window !== 'undefined' &&
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReducedMotion) {
+            setLenis(null);
+            return undefined;
+        }
+
         const lenisInstance = new Lenis({
             duration: 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -23,14 +33,16 @@ export const SmoothScroll = ({ children }) => {
 
         setLenis(lenisInstance);
 
+        let rafId;
         function raf(time) {
             lenisInstance.raf(time);
-            requestAnimationFrame(raf);
+            rafId = requestAnimationFrame(raf);
         }
 
-        requestAnimationFrame(raf);
+        rafId = requestAnimationFrame(raf);
 
         return () => {
+            cancelAnimationFrame(rafId);
             lenisInstance.destroy();
         };
     }, []);
